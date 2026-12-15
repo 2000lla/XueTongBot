@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/heshengtao/exameow",
+  "license": "Apache-2.0",
+  "sheetJS": "0.20.3",
+  "files": {
+    "types.ts": "c041df36bb6ef105cdcd1a040812be26e2038e1e297772d56a72f6911b8bf335",
+    "templateSchema.ts": "cc921f7a076f14c43a990b489333d5e7a4e6dad6756cc9c6832f6f293078a02e",
+    "questionMedia.ts": "f7c6a0bd51369c23740bf90bfe2e7e33dc82734838e613a29075979f701f98fd",
+    "questionLabels.ts": "5bea693be9de27f40f61cf52866382ed7541032de0e527ac0e53bc0c4f1942db",
+    "importParser.ts": "5fe5736de08e84a6f6652cdb5e6c4223419d161751900a4e7d287fdd6a9c7999"
+  }
+}

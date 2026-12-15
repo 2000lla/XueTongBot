@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学习通云题库助手</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div><h1>学习通云题库助手</h1><p>你的个人云题库</p></div><button id="settings" class="subtle" type="button">设置令牌</button></header>
+<main>
+  <label for="bank">当前题库</label>
+  <div class="bankrow"><select id="bank"><option value="">正在读取题库…</option></select><button id="refresh" type="button" class="subtle">刷新</button></div>
+  <div id="status" class="status" role="status" aria-live="polite">正在连接题库…</div>
+  <nav aria-label="功能选择"><button id="tab-page" class="tab active" type="button">本页答题</button><button id="tab-search" class="tab" type="button">浏览题库</button></nav>
+  <section id="page-view">
+    <p class="help">打开学习通具体作业或测验页，先识别并查看答案，再确认填写。</p>
+    <div class="actions"><button id="scan" type="button" class="primary">识别本页并查找</button><button id="apply" type="button" disabled>确认填写</button></div>
+    <p class="hint">仅匹配明确的文字题；图片题、无法对应的选项和未公布答案会跳过。不会自动提交。</p>
+    <div id="page-results" class="results"></div>
+  </section>
+  <section id="search-view" hidden>
+    <form id="search-form" class="searchrow"><input id="query" maxlength="200" placeholder="输入题干或解析关键词" aria-label="搜索题干或解析"><button class="primary" type="submit">搜索</button></form>
+    <p class="hint">留空可浏览全部题目。文字可完整展开查看。</p>
+    <div id="search-results" class="results"></div>
+    <div class="pager"><button id="prev" type="button" disabled>上一页</button><span id="page-label"></span><button id="next" type="button" disabled>下一页</button></div>
+  </section>
+</main>
+<script src="popup.js"></script>
+</body></html>

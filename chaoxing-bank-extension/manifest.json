@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "学习通云题库助手",
+  "version": "1.0.5",
+  "description": "连接个人云题库，浏览、搜题并在学习通页面预览后填写答案。",
+  "minimum_chrome_version": "114",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "学习通云题库助手",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://bank.example.com/*",
+    "https://*.chaoxing.com/*",
+    "https://*.chaoxing.cn/*",
+    "https://*.xueyinonline.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.chaoxing.com/*",
+        "https://*.chaoxing.cn/*",
+        "https://*.xueyinonline.com/*"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle",
+      "js": [
+        "src/common/constants.js",
+        "src/common/util.js",
+        "src/content/extractor.js",
+        "src/content/filler.js",
+        "src/content/bridge.js"
+      ]
+    }
+  ]
+}

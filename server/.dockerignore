@@ -1,0 +1,15 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+data/
+answer-key.json
+generate-answers.py
+update-answers.js
+.claude/
+.env
+.env.*
+.local/
+*.local.json
+*.md

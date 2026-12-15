@@ -1,0 +1,15 @@
+SheetJS Community Edition 0.20.3
+Copyright (C) 2012-present SheetJS LLC
+Source: https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+Documentation: https://docs.sheetjs.com/docs/demos/engines/jsc/
+License: Apache-2.0; see SheetJS-LICENSE.txt.
+
+Exameow spreadsheet import rules
+Source: https://github.com/heshengtao/exameow
+License: Apache-2.0; see Exameow-LICENSE.txt.
+Vendored TypeScript and source hashes are kept in Vendor/ExameowImport and source-manifest.json.
+Local changes: preserve empty middle option slots; add an offline JavaScriptCore adapter,
+bounded input/output, manual column/header selection, and native XLSX image extraction.
+
+Only bundled scripts run. Imported cell values and formulas are data and are not evaluated.
+No runtime script downloads, spreadsheet network requests, or cloud uploads are performed.

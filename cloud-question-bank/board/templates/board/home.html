@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>手表留言板 · Exameow</title>
+  <link rel="icon" type="image/png" href="{% static 'board/icon.png' %}">
+  <link rel="stylesheet" href="{% static 'board/board.css' %}">
+  <script src="{% static 'board/board.js' %}" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/board/" aria-label="留言板首页"><img class="brand-mark" src="{% static 'board/icon.png' %}" alt=""><span>Exameow <span class="brand-caption">/ 手表留言板</span></span></a><nav class="header-links" aria-label="快捷入口"><a class="quiet-link" href="#watch-connections">连接手表</a><a class="quiet-link" href="/admin/">题库后台 <span aria-hidden="true">↗</span></a></nav></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">从网页，到手腕</p><h1>把想说的话，留在手表上。</h1><p class="intro">在这里发布文字，手表打开 Exameow 时实时接收。离线时保留记录，下次打开自动补收。</p></div><span id="connection" class="status" role="status"><i aria-hidden="true"></i>正在连接</span></div>
+    <p id="page-error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="card compose" aria-labelledby="compose-heading">
+          <div class="section-title"><h2 id="compose-heading">新留言</h2><span class="subtle">仅你和已连接的设备可见</span></div>
+          <form id="compose-form">{% csrf_token %}<label class="sr-only" for="message-body">留言内容</label><textarea id="message-body" name="body" maxlength="4000" rows="7" placeholder="输入一段文字、提醒，或想在手表上查看的内容…" required></textarea><div class="compose-footer"><span id="char-count" class="subtle">0 / 4000</span><button id="send-button" class="primary" type="submit">发送到手表 <span aria-hidden="true">↗</span></button></div><p id="send-status" class="subtle" role="status"></p></form>
+        </section>
+        <section class="card feed" aria-labelledby="feed-heading"><div class="section-title"><h2 id="feed-heading">留言记录</h2><span id="message-count" class="subtle"></span></div><div id="messages"><p class="empty">正在读取留言…</p></div></section>
+      </div>
+      <aside>
+        <section class="card" id="watch-connections" aria-labelledby="devices-heading"><div class="section-title"><h2 id="devices-heading">我的手表</h2><svg class="watch-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="4"/><path d="m8 6 1-4h6l1 4m-8 12 1 4h6l1-4m3-8v4"/></svg></div><p class="subtle help">首次连接：在手表 Exameow 中打开「网页留言」，输入下方生成的连接码。</p><button id="pair-button" class="secondary" type="button">生成连接码</button><div id="pair-result" hidden><p class="subtle">在手表上输入 · 一次性</p><output id="pair-code" aria-label="手表连接码"></output><p id="pair-expiry" class="subtle"></p></div><div id="devices" class="devices"></div></section>
+        <section class="note"><h2>随时回来看</h2><p>手表锁屏后，系统会暂停前台同步。再次打开 App，即可收到这段时间的新留言。</p><p>页面显示最近 100 条留言。撤回后，已连接的手表会在下次同步时移除。</p></section>
+      </aside>
+    </div>
+    <footer>已登录 {{ request.user.username }} <span aria-hidden="true">·</span> 私人留言板</footer>
+  </main>
+</body>
+</html>

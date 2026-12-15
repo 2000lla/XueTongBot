@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>题库连接设置</title><link rel="stylesheet" href="options.css"></head><body>
+<main><h1>连接个人题库</h1><p class="intro">设置后可在扩展中浏览题库，并在学习通答题页查找答案。</p>
+<section><h2>题库地址</h2><p><a href="https://bank.example.com/" target="_blank" rel="noopener noreferrer">https://bank.example.com</a></p>
+<form id="form"><label for="token">题库接口令牌</label><input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="粘贴完整令牌"><p class="hint">保存前会测试读取权限。令牌只保存在当前浏览器的扩展本地存储中，不会显示在网页地址里。</p><div class="actions"><button type="submit" class="primary">保存并连接</button><button id="clear" type="button">删除本地令牌</button></div></form>
+<p id="status" role="status" aria-live="polite"></p></section>
+<section><h2>使用方式</h2><ol><li>在浏览器工具栏点击本扩展，选择题库并浏览或搜索。</li><li>在学习通作业或测验页，点击“识别本页并查找”。</li><li>核对结果后，点击“确认填写”；提交仍由你自己操作。</li></ol><p class="hint">扩展只调用题库的读取接口；浏览器本地存储不提供硬件级加密，请勿把令牌发给不可信的人。</p></section>
+<footer>题目识别与填写组件来自 <a href="https://github.com/YearEnd1/XueXiTong-Ai-Assistant" target="_blank" rel="noopener noreferrer">XueXiTong-Ai-Assistant</a>，采用 MIT 许可证。</footer></main><script src="options.js"></script></body></html>

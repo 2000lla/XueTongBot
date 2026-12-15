@@ -1,0 +1,25 @@
+[Unit]
+Description=Private cloud question bank
+After=network.target
+
+[Service]
+Type=simple
+User=questionbank
+Group=questionbank
+WorkingDirectory=/opt/cloud-question-bank
+EnvironmentFile=/etc/cloud-question-bank.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/cloud-question-bank/.venv/bin/gunicorn config.wsgi:application --bind ${BANK_BIND} --workers 2 --threads 4 --timeout 60 --no-control-socket --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cloud-question-bank
+MemoryMax=384M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

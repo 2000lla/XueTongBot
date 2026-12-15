@@ -1,0 +1,11 @@
+services:
+  xuetong-server:
+    build:
+      context: ../server
+    ports:
+      - "127.0.0.1:3456:3456"
+    volumes:
+      - ../server/data:/app/data
+    environment:
+      - MINIMAX_API_KEY
+    restart: unless-stopped
